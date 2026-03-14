@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>مطعم أيمن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #E8450A;
+  --primary2: #FF6B35;
+  --secondary: #FFB347;
+  --bg: #FAF7F4;
+  --bg2: #F2EDE8;
+  --card: #FFFFFF;
+  --text: #1C1208;
+  --text2: #7A6555;
+  --green: #0BA360;
+  --red: #E53E3E;
+  --blue: #2B6CB0;
+  --border: rgba(232,69,10,0.15);
+  --shadow: 0 4px 24px rgba(232,69,10,0.10);
+  --radius: 16px;
+}
+.dark {
+  --bg: #111118;
+  --bg2: #1A1A28;
+  --card: #1E1E30;
+  --text: #F5F0FF;
+  --text2: #9090B0;
+  --border: rgba(255,107,53,0.2);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;transition:background 0.3s,color 0.3s;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px;}
+
+/* ======= SCREENS ======= */
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* ======= LANDING ======= */
+.landing{min-height:100vh;position:relative;overflow:hidden;}
+.landing-bg{position:absolute;inset:0;background:linear-gradient(160deg,#1C0A00 0%,#3D1500 50%,#1C0A00 100%);z-index:0;}
+.landing-bg::after{content:'';position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="40" fill="rgba(232,69,10,0.08)"/><circle cx="80" cy="80" r="50" fill="rgba(255,107,53,0.06)"/></svg>');background-size:cover;}
+.landing-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;text-align:center;}
+.landing-logo{width:90px;height:90px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:28px;box-shadow:0 8px 32px rgba(232,69,10,0.5);}
+.landing-title{font-size:52px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:12px;text-shadow:0 4px 20px rgba(0,0,0,0.5);}
+.landing-sub{font-size:15px;color:rgba(255,255,255,0.75);margin-bottom:48px;max-width:300px;line-height:1.7;}
+.landing-btns{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px;}
+.btn-land-main{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:none;border-radius:18px;padding:18px;font-family:'Cairo',sans-serif;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 24px rgba(232,69,10,0.45);transition:all 0.2s;}
+.btn-land-main:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(232,69,10,0.55);}
+.btn-land-sec{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid rgba(255,255,255,0.25);border-radius:18px;padding:18px;font-family:'Cairo',sans-serif;font-size:16px;font-weight:600;cursor:pointer;backdrop-filter:blur(10px);transition:all 0.2s;}
+.btn-land-sec:hover{background:rgba(255,255,255,0.18);}
+
+/* ======= CUSTOMER APP ======= */
+.app-header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow);}
+.app-header-title{font-size:17px;font-weight:900;color:var(--primary);}
+.app-header-sub{font-size:11px;color:var(--text2);}
+.cart-fab{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:none;border-radius:50px;padding:10px 18px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(232,69,10,0.35);position:relative;}
+.cart-count{background:#fff;color:var(--primary);border-radius:50%;width:20px;height:20px;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+
+.hero-banner{background:linear-gradient(135deg,var(--primary),#FF8C42);padding:24px 18px;color:#fff;}
+.hero-banner h2{font-size:22px;font-weight:900;margin-bottom:6px;}
+.hero-banner p{font-size:13px;opacity:0.9;margin-bottom:14px;}
+.search-box{background:rgba(255,255,255,0.95);border-radius:14px;padding:11px 16px;display:flex;align-items:center;gap:8px;}
+.search-box input{background:none;border:none;outline:none;font-family:'Cairo',sans-serif;font-size:14px;color:#333;flex:1;}
+
+.cats-row{display:flex;gap:8px;overflow-x:auto;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--border);}
+.cats-row::-webkit-scrollbar{height:0;}
+.cat-pill{background:var(--bg2);border:1.5px solid var(--border);border-radius:30px;padding:7px 16px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--text2);transition:all 0.2s;flex-shrink:0;}
+.cat-pill.on{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 3px 12px rgba(232,69,10,0.3);}
+
+.menu-list{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.menu-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:all 0.2s;cursor:pointer;}
+.menu-card:active{transform:scale(0.97);}
+.mc-img{width:100%;height:120px;object-fit:cover;background:linear-gradient(135deg,var(--bg2),var(--bg));display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;}
+.mc-img img{width:100%;height:100%;object-fit:cover;}
+.mc-badge{position:absolute;top:8px;left:8px;background:var(--primary);color:#fff;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:700;}
+.mc-body{padding:10px;}
+.mc-name{font-size:14px;font-weight:700;margin-bottom:2px;}
+.mc-desc{font-size:11px;color:var(--text2);margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mc-footer{display:flex;align-items:center;justify-content:space-between;}
+.mc-price{font-size:15px;font-weight:900;color:var(--primary);}
+.add-btn{width:34px;height:34px;background:linear-gradient(135deg,var(--primary),var(--primary2));border:none;border-radius:50%;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(232,69,10,0.3);}
+
+/* ======= CART SHEET ======= */
+.sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:100;display:none;backdrop-filter:blur(3px);}
+.sheet-overlay.on{display:block;}
+.sheet{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-radius:24px 24px 0 0;z-index:101;padding:20px;max-height:90vh;overflow-y:auto;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.32,0.72,0,1);}
+.sheet.on{transform:translateY(0);}
+.sheet-handle{width:44px;height:5px;background:var(--border);border-radius:3px;margin:0 auto 18px;}
+.sheet-title{font-size:18px;font-weight:900;color:var(--primary);margin-bottom:16px;}
+
+.cart-item{display:flex;align-items:center;gap:10px;padding:12px;background:var(--bg2);border-radius:14px;margin-bottom:8px;}
+.ci-name{flex:1;font-size:14px;font-weight:700;}
+.ci-qty{display:flex;align-items:center;gap:8px;}
+.qb{width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.qb.m{background:rgba(229,62,62,0.12);color:var(--red);}
+.qb.p{background:rgba(232,69,10,0.12);color:var(--primary);}
+.qn{font-size:15px;font-weight:700;min-width:22px;text-align:center;}
+.ci-price{font-size:13px;font-weight:700;color:var(--primary);min-width:55px;text-align:left;}
+
+.total-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--border);margin-top:4px;}
+.total-label{font-size:15px;font-weight:700;}
+.total-val{font-size:20px;font-weight:900;color:var(--primary);}
+
+/* ======= FORM ======= */
+.form-card{background:var(--bg2);border-radius:14px;padding:16px;margin:12px 0;}
+.form-card h3{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:12px;}
+.fg{margin-bottom:10px;}
+.fg label{font-size:12px;color:var(--text2);font-weight:600;display:block;margin-bottom:4px;}
+.fi{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;}
+.fi:focus{border-color:var(--primary);}
+textarea.fi{resize:vertical;min-height:65px;}
+
+/* ======= BUTTONS ======= */
+.btn{padding:13px 22px;border:none;border-radius:14px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;box-shadow:0 4px 16px rgba(232,69,10,0.35);}
+.btn-primary:active{transform:scale(0.98);}
+.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;margin-top:10px;}
+.btn-outline{background:var(--bg2);color:var(--text);border:1.5px solid var(--border);}
+
+/* ======= SUCCESS ======= */
+.success-view{text-align:center;padding:40px 20px;}
+.success-icon{font-size:80px;animation:pop 0.5s ease;}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.success-view h2{font-size:24px;font-weight:900;color:var(--green);margin:14px 0 8px;}
+.order-id-box{background:var(--bg2);border:2px dashed var(--primary);border-radius:14px;padding:16px;margin:16px 0;}
+.order-id-box .lbl{font-size:12px;color:var(--text2);margin-bottom:4px;}
+.order-id-box .val{font-size:24px;font-weight:900;color:var(--primary);}
+
+/* ======= LOGIN ======= */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);}
+.login-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px 24px;width:100%;max-width:380px;box-shadow:var(--shadow);}
+.login-icon{width:70px;height:70px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 16px;}
+.login-title{text-align:center;font-size:22px;font-weight:900;margin-bottom:6px;}
+.login-sub{text-align:center;font-size:13px;color:var(--text2);margin-bottom:24px;}
+
+/* ======= EMPLOYEE APP ======= */
+.emp-header{background:linear-gradient(135deg,#1C0A00,#3D1500);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.emp-header-info h1{font-size:16px;font-weight:900;color:var(--primary2);}
+.emp-header-info p{font-size:11px;color:rgba(255,255,255,0.6);}
+.sync-pill{background:rgba(11,163,96,0.2);border:1px solid #0BA360;color:#0BA360;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;}
+.sync-dot{width:7px;height:7px;background:#0BA360;border-radius:50%;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.emp-nav{background:#1A0800;display:flex;overflow-x:auto;border-bottom:1px solid rgba(255,107,53,0.2);}
+.emp-nav::-webkit-scrollbar{height:0;}
+.enb{background:none;border:none;color:rgba(255,255,255,0.5);padding:13px 16px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all 0.2s;display:flex;align-items:center;gap:5px;}
+.enb.on{color:var(--primary2);border-bottom-color:var(--primary2);}
+
+.emp-page{display:none;padding:16px;}
+.emp-page.on{display:block;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;position:relative;overflow:hidden;}
+.stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-box.o::before{background:linear-gradient(90deg,var(--primary),var(--secondary));}
+.stat-box.g::before{background:linear-gradient(90deg,#0BA360,#38EF7D);}
+.stat-box.b::before{background:linear-gradient(90deg,#2B6CB0,#4CC9F0);}
+.stat-box.p::before{background:linear-gradient(90deg,#7B2FBE,#C879FF);}
+.stat-num{font-size:28px;font-weight:900;margin:6px 0 2px;}
+.stat-lbl{font-size:12px;color:var(--text2);}
+.stat-ico{font-size:22px;}
+
+/* ORDERS TABLE */
+.orders-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.orders-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.orders-head h3{font-size:15px;font-weight:700;color:var(--primary);}
+.order-row{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:6px;}
+.order-row:last-child{border-bottom:none;}
+.or-top{display:flex;justify-content:space-between;align-items:center;}
+.or-id{font-size:13px;font-weight:900;color:var(--primary);}
+.or-time{font-size:11px;color:var(--text2);}
+.or-name{font-size:14px;font-weight:700;}
+.or-phone{font-size:12px;color:var(--text2);}
+.or-items{font-size:12px;color:var(--text2);margin:2px 0;}
+.or-bottom{display:flex;justify-content:space-between;align-items:center;}
+.or-total{font-size:15px;font-weight:900;color:var(--primary);}
+.status-sel{background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 10px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;cursor:pointer;}
+.sbadge{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid;}
+.sn{background:rgba(44,130,201,0.1);color:#2b6cb0;border-color:#2b6cb0;}
+.sp{background:rgba(255,179,71,0.1);color:#c77c00;border-color:#c77c00;}
+.sr{background:rgba(11,163,96,0.1);color:#0ba360;border-color:#0ba360;}
+.sd{background:rgba(120,120,140,0.1);color:#78788c;border-color:#78788c;}
+
+/* SEARCH BAR */
+.search-bar{display:flex;gap:8px;margin-bottom:14px;}
+.search-bar input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:'Cairo',sans-serif;font-size:13px;outline:none;}
+.search-bar input:focus{border-color:var(--primary);}
+.search-bar select{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text);font-family:'Cairo',sans-serif;font-size:12px;cursor:pointer;}
+
+/* MENU MANAGE */
+.section-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;}
+.section-title{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.item-manage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.im-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.im-img{width:100%;height:90px;object-fit:cover;background:linear-gradient(135deg,var(--bg2),var(--bg));display:flex;align-items:center;justify-content:center;font-size:36px;}
+.im-img img{width:100%;height:100%;object-fit:cover;}
+.im-body{padding:10px;}
+.im-name{font-size:13px;font-weight:700;margin-bottom:2px;}
+.im-cat{font-size:11px;color:var(--text2);margin-bottom:4px;}
+.im-price{font-size:14px;font-weight:900;color:var(--primary);margin-bottom:8px;}
+.im-actions{display:flex;gap:6px;}
+
+/* SMALL BUTTONS */
+.sbtn{padding:6px 12px;border:none;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;}
+.sbtn-edit{background:rgba(43,108,176,0.12);color:#2b6cb0;}
+.sbtn-del{background:rgba(229,62,62,0.12);color:var(--red);}
+.sbtn-add{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;}
+.sbtn-save{background:linear-gradient(135deg,#0BA360,#38EF7D);color:#fff;}
+
+/* CATS LIST */
+.cat-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg2);border-radius:10px;margin-bottom:8px;}
+.cat-row-name{font-size:14px;font-weight:600;}
+
+/* POS ORDER */
+.pos-layout{display:flex;flex-direction:column;gap:14px;}
+.pos-menu-cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;}
+.pos-menu-cats::-webkit-scrollbar{height:0;}
+.pos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.pos-item{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.18s;}
+.pos-item:active{transform:scale(0.95);}
+.pi-img{width:100%;height:70px;object-fit:cover;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:28px;}
+.pi-img img{width:100%;height:100%;object-fit:cover;}
+.pi-body{padding:8px;}
+.pi-name{font-size:11px;font-weight:700;margin-bottom:2px;}
+.pi-price{font-size:12px;color:var(--primary);font-weight:900;}
+
+.pos-cart{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+.pos-cart-title{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:10px;display:flex;justify-content:space-between;}
+
+/* CUSTOMER INFO FOUND */
+.cust-found{background:rgba(11,163,96,0.1);border:1px solid #0ba360;border-radius:10px;padding:10px 12px;margin-top:6px;font-size:12px;color:#0ba360;font-weight:600;}
+
+/* NOTIFICATION POPUP */
+.notif-popup{position:fixed;bottom:24px;right:16px;left:16px;background:var(--card);border:2px solid var(--primary);border-radius:18px;padding:16px 18px;z-index:999;box-shadow:0 8px 32px rgba(232,69,10,0.35);display:none;animation:slideUp 0.4s ease;}
+.notif-popup.on{display:block;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.notif-popup h3{color:var(--primary);font-size:15px;margin-bottom:6px;}
+.notif-popup p{font-size:13px;color:var(--text2);margin-bottom:3px;}
+.notif-close{position:absolute;top:10px;left:12px;background:none;border:none;color:var(--text2);cursor:pointer;font-size:18px;}
+
+/* ANALYTICS */
+.chart-wrap{margin-top:12px;}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:130px;}
+.bc-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bc-bar{width:100%;background:linear-gradient(180deg,var(--primary),var(--primary2));border-radius:5px 5px 0 0;min-height:4px;transition:height 0.8s ease;}
+.bc-lbl{font-size:10px;color:var(--text2);}
+.bc-val{font-size:10px;color:var(--primary);font-weight:700;}
+
+/* TOAST */
+.toast-wrap{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:90%;max-width:340px;}
+.toast{background:var(--text);color:var(--bg);border-radius:30px;padding:12px 20px;font-size:14px;font-weight:600;text-align:center;animation:fadeDown 0.3s ease;box-shadow:0 4px 20px rgba(0,0,0,0.25);}
+.toast.ok{background:var(--green);}
+.toast.err{background:var(--red);}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+
+/* IMG UPLOAD */
+.img-upload{border:2px dashed var(--border);border-radius:10px;padding:16px;text-align:center;cursor:pointer;transition:border-color 0.2s;margin-bottom:8px;}
+.img-upload:hover{border-color:var(--primary);}
+.img-preview{width:100%;height:100px;object-fit:cover;border-radius:8px;margin-top:8px;}
+
+/* CUSTOMERS */
+.cust-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.cc-info h4{font-size:14px;font-weight:700;margin-bottom:3px;}
+.cc-info p{font-size:12px;color:var(--text2);}
+.cc-orders{font-size:12px;color:var(--primary);font-weight:700;margin-top:4px;}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-ov.on{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;}
+.modal-title{font-size:17px;font-weight:700;color:var(--primary);margin-bottom:16px;}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:32px 16px;color:var(--text2);}
+.empty-state .ei{font-size:48px;margin-bottom:10px;}
+
+/* RESPONSIVE */
+@media(min-width:640px){
+  .menu-list{grid-template-columns:repeat(3,1fr);}
+  .pos-grid{grid-template-columns:repeat(4,1fr);}
+  .item-manage-grid{grid-template-columns:repeat(3,1fr);}
+  .stats-grid{grid-template-columns:repeat(4,1fr);}
+}
+
+/* DARK mode toggle */
+.dark-btn{background:rgba(255,255,255,0.1);border:none;color:#fff;padding:7px 12px;border-radius:20px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:12px;}
+</style>
+</head>
+<body>
+
+<!-- ===== LANDING ===== -->
+<div id="screen-landing" class="screen active">
+  <div class="landing">
+    <div class="landing-bg"></div>
+    <div class="landing-content">
+      <div class="landing-logo">🍽️</div>
+      <h1 class="landing-title">مطعم<br>أيمن</h1>
+      <p class="landing-sub">نقدم لكم أشهى المأكولات بأعلى معايير الجودة. تجربة طعام لا تُنسى تبدأ من هنا.</p>
+      <div class="landing-btns">
+        <button class="btn-land-main" onclick="goCustomer()">اطلب الآن ←</button>
+        <button class="btn-land-sec" onclick="goLogin()">دخول الموظفين</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CUSTOMER ===== -->
+<div id="screen-customer" class="screen">
+  <div id="cust-main">
+    <div class="app-header">
+      <div>
+        <div class="app-header-title" id="c-rest-name">مطعم أيمن</div>
+        <div class="app-header-sub" id="c-rest-hours">اطلب الآن</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button onclick="showScreen('screen-landing')" style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-family:Cairo,sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:var(--text2)">← خروج</button>
+        <button class="cart-fab" onclick="openCart()">
+          🛒 <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="hero-banner">
+      <h2>🍽️ اطلب وجبتك المفضلة</h2>
+      <p>قائمة طازجة • توصيل سريع • أسعار رائعة</p>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="menu-search" placeholder="ابحث عن وجبة..." oninput="renderMenuItems()">
+      </div>
+    </div>
+    <div class="cats-row" id="cust-cats"></div>
+    <div class="menu-list" id="cust-menu"></div>
+  </div>
+
+  <!-- SUCCESS VIEW -->
+  <div id="cust-success" class="success-view" style="display:none">
+    <div class="success-icon">✅</div>
+    <h2>تم إرسال طلبك!</h2>
+    <p style="color:var(--text2)">سيتواصل معك فريقنا قريباً</p>
+    <div class="order-id-box">
+      <div class="lbl">رقم طلبك</div>
+      <div class="val" id="suc-order-id">-</div>
+    </div>
+    <button class="btn btn-wa" onclick="sendWA()" style="margin-bottom:10px">💬 تأكيد عبر واتساب</button>
+    <button class="btn btn-outline" onclick="resetCustomer()">🍽️ طلب جديد</button>
+  </div>
+</div>
+
+<!-- CART SHEET -->
+<div class="sheet-overlay" id="cart-ov" onclick="closeCart()"></div>
+<div class="sheet" id="cart-sheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">🛒 سلة الطلبات</div>
+  <div id="cart-items-list"><div class="empty-state"><div class="ei">🛒</div><p>سلتك فارغة</p></div></div>
+  <div id="cart-form" style="display:none">
+    <div class="total-bar">
+      <span class="total-label">الإجمالي</span>
+      <span class="total-val" id="cart-total-val">0 جنيه</span>
+    </div>
+    <div class="form-card">
+      <h3>👤 بيانات الطلب</h3>
+      <div class="fg">
+        <label>📞 رقم التليفون *</label>
+        <input class="fi" id="c-phone" type="tel" placeholder="01xxxxxxxxx" maxlength="11" oninput="lookupCust(this.value)">
+        <div id="cust-hint"></div>
+      </div>
+      <div class="fg">
+        <label>👤 الاسم *</label>
+        <input class="fi" id="c-name" placeholder="اسمك الكريم">
+      </div>
+      <div class="fg">
+        <label>📍 العنوان *</label>
+        <input class="fi" id="c-address" placeholder="عنوانك بالتفصيل">
+      </div>
+      <div class="fg">
+        <label>📝 ملاحظات (اختياري)</label>
+        <textarea class="fi" id="c-notes" placeholder="أي طلبات خاصة..."></textarea>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="placeOrder()">✅ تأكيد الطلب</button>
+    <button class="btn btn-wa" onclick="orderWA()" style="margin-top:10px">💬 اطلب عبر واتساب</button>
+  </div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div id="screen-login" class="screen">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-icon">🍳</div>
+      <div class="login-title">تسجيل دخول الموظفين</div>
+      <div class="login-sub">أدخل بيانات الاعتماد الخاصة بك للوصول إلى لوحة التحكم</div>
+      <div class="fg">
+        <label>البريد الإلكتروني</label>
+        <input class="fi" id="login-email" type="email" placeholder="admin@ayman-restaurant.com" value="admin@ayman-restaurant.com">
+      </div>
+      <div class="fg">
+        <label>كلمة المرور</label>
+        <input class="fi" id="login-pass" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary" style="margin-top:8px" onclick="doLogin()">دخول</button>
+      <button class="btn btn-outline" style="margin-top:10px" onclick="showScreen('screen-landing')">← رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EMPLOYEE APP ===== -->
+<div id="screen-employee" class="screen">
+  <div class="emp-header">
+    <div class="emp-header-info">
+      <h1 id="e-rest-name">مطعم أيمن</h1>
+      <p>لوحة تحكم الموظف</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="sync-pill"><div class="sync-dot"></div><span id="sync-status">متصل</span></div>
+      <button class="dark-btn" onclick="toggleDark()">🌙</button>
+      <button class="dark-btn" onclick="doLogout()">خروج</button>
+    </div>
+  </div>
+  <nav class="emp-nav">
+    <button class="enb on" onclick="empPage('dashboard')" data-p="dashboard">📊 الرئيسية</button>
+    <button class="enb" onclick="empPage('new-order')" data-p="new-order">➕ طلب جديد</button>
+    <button class="enb" onclick="empPage('orders')" data-p="orders">📋 الطلبات</button>
+    <button class="enb" onclick="empPage('menu')" data-p="menu">🍔 القائمة</button>
+    <button class="enb" onclick="empPage('customers')" data-p="customers">👥 العملاء</button>
+    <button class="enb" onclick="empPage('analytics')" data-p="analytics">📈 تحليلات</button>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <div class="emp-page on" id="ep-dashboard">
+    <div class="stats-grid">
+      <div class="stat-box o"><div class="stat-ico">📦</div><div class="stat-num" id="st-orders">0</div><div class="stat-lbl">طلبات اليوم</div></div>
+      <div class="stat-box g"><div class="stat-ico">💰</div><div class="stat-num" id="st-rev">0</div><div class="stat-lbl">إيرادات اليوم</div></div>
+      <div class="stat-box b"><div class="stat-ico">👥</div><div class="stat-num" id="st-custs">0</div><div class="stat-lbl">العملاء</div></div>
+      <div class="stat-box p"><div class="stat-ico">⏳</div><div class="stat-num" id="st-pend">0</div><div class="stat-lbl">قيد التحضير</div></div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">🆕 آخر الطلبات</div>
+      <div id="dash-recent"></div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">📊 مبيعات الأسبوع</div>
+      <div class="chart-wrap"><div class="bar-chart" id="dash-chart"></div></div>
+    </div>
+  </div>
+
+  <!-- NEW ORDER POS -->
+  <div class="emp-page" id="ep-new-order">
+    <div class="pos-layout">
+      <div class="section-card">
+        <div class="section-title">👤 بيانات العميل</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="fg">
+            <label>📞 التليفون *</label>
+            <input class="fi" id="pos-phone" placeholder="01xxxxxxxxx" oninput="lookupPosCustomer(this.value)">
+            <div id="pos-cust-hint"></div>
+          </div>
+          <div class="fg">
+            <label>👤 الاسم *</label>
+            <input class="fi" id="pos-name" placeholder="اسم العميل">
+          </div>
+        </div>
+        <div class="fg">
+          <label>📍 العنوان *</label>
+          <input class="fi" id="pos-address" placeholder="العنوان">
+        </div>
+        <div class="fg">
+          <label>📝 ملاحظات</label>
+          <input class="fi" id="pos-notes" placeholder="ملاحظات اختيارية">
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-title">🍽️ اختر الأصناف</div>
+        <div class="pos-menu-cats" id="pos-cats"></div>
+        <div class="pos-grid" id="pos-menu" style="margin-top:10px"></div>
+      </div>
+      <div class="section-card">
+        <div class="pos-cart-title">
+          🛒 الطلب الحالي
+          <button class="sbtn sbtn-del" onclick="clearPosCart()">مسح الكل</button>
+        </div>
+        <div id="pos-cart-items"><div class="empty-state" style="padding:16px"><div class="ei" style="font-size:32px">🛒</div><p>لم تختر أي أصناف</p></div></div>
+        <div id="pos-cart-summary" style="display:none">
+          <div class="total-bar"><span class="total-label">الإجمالي</span><span class="total-val" id="pos-total">0 جنيه</span></div>
+          <button class="btn btn-primary" onclick="submitPosOrder()">✅ حفظ الطلب وإرسال الإشعار</button>
+          <button class="btn btn-wa" style="margin-top:10px" onclick="posOrderWA()">💬 إرسال عبر واتساب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDERS -->
+  <div class="emp-page" id="ep-orders">
+    <div class="search-bar">
+      <input id="ord-search" placeholder="ابحث..." oninput="filterOrders()">
+      <select id="ord-filter" onchange="filterOrders()">
+        <option value="">الكل</option>
+        <option>جديد</option>
+        <option>قيد التحضير</option>
+        <option>جاهز</option>
+        <option>تم التوصيل</option>
+      </select>
+    </div>
+    <div class="orders-wrap">
+      <div class="orders-head"><h3>📋 جميع الطلبات</h3><span id="ord-count-lbl" style="font-size:12px;color:var(--text2)"></span></div>
+      <div id="orders-list"></div>
+    </div>
+  </div>
+
+  <!-- MENU MANAGEMENT -->
+  <div class="emp-page" id="ep-menu">
+    <div class="section-card">
+      <div class="section-title">📂 الفئات</div>
+      <div id="cats-manage-list" style="margin-bottom:10px"></div>
+      <div style="display:flex;gap:8px">
+        <input class="fi" id="new-cat" placeholder="اسم فئة جديدة" style="flex:1">
+        <button class="sbtn sbtn-add" onclick="addCat()">➕ إضافة</button>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">➕ <span id="item-form-title">إضافة صنف جديد</span></div>
+      <input type="hidden" id="edit-id">
+      <div class="fg"><label>اسم الصنف *</label><input class="fi" id="i-name" placeholder="مثال: كريب فيليه"></div>
+      <div class="fg"><label>الفئة *</label><select class="fi" id="i-cat"></select></div>
+      <div class="fg"><label>السعر (جنيه) *</label><input class="fi" id="i-price" type="number" placeholder="0"></div>
+      <div class="fg"><label>وصف (اختياري)</label><input class="fi" id="i-desc" placeholder="وصف الصنف"></div>
+      <div class="fg">
+        <label>صورة الصنف</label>
+        <div class="img-upload" onclick="document.getElementById('i-img-file').click()">
+          <div id="img-upload-txt">📷 اضغط لاختيار صورة</div>
+          <div id="img-preview-wrap"></div>
+        </div>
+        <input type="file" id="i-img-file" accept="image/*" style="display:none" onchange="handleImg(this)">
+        <input class="fi" id="i-img" placeholder="أو أدخل رابط صورة URL" style="margin-top:6px">
+      </div>
+      <div class="fg"><label>رمز تعبيري (بديل الصورة)</label><input class="fi" id="i-emoji" placeholder="🍔" maxlength="2"></div>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn btn-primary" style="flex:1;padding:11px" onclick="saveItem()">💾 حفظ الصنف</button>
+        <button class="sbtn sbtn-del" onclick="clearItemForm()" style="padding:11px 16px">مسح</button>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">🍔 الأصناف الحالية</div>
+      <div class="pos-menu-cats" id="manage-cats-filter" style="margin-bottom:12px"></div>
+      <div class="item-manage-grid" id="items-manage-grid"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOMERS -->
+  <div class="emp-page" id="ep-customers">
+    <div class="search-bar">
+      <input id="cust-search-emp" placeholder="ابحث بالاسم أو التليفون..." oninput="renderCustomers()">
+    </div>
+    <div id="customers-list-emp"></div>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div class="emp-page" id="ep-analytics">
+    <div class="stats-grid">
+      <div class="stat-box o"><div class="stat-ico">📅</div><div class="stat-num" id="an-today">0</div><div class="stat-lbl">طلبات اليوم</div></div>
+      <div class="stat-box g"><div class="stat-ico">💵</div><div class="stat-num" id="an-rev">0</div><div class="stat-lbl">إيرادات اليوم</div></div>
+      <div class="stat-box b"><div class="stat-ico">📦</div><div class="stat-num" id="an-total">0</div><div class="stat-lbl">إجمالي الطلبات</div></div>
+      <div class="stat-box p"><div class="stat-ico">🏆</div><div class="stat-num" id="an-top" style="font-size:13px">-</div><div class="stat-lbl">الأكثر مبيعاً</div></div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">📊 مبيعات آخر 7 أيام</div>
+      <div class="chart-wrap"><div class="bar-chart" id="an-chart"></div></div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">🔥 أفضل 5 أصناف</div>
+      <div id="top5"></div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">📁 تصدير</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="sbtn sbtn-add" onclick="exportToday()">📄 تقرير اليوم</button>
+        <button class="sbtn sbtn-edit" onclick="exportAll()">📊 كل الطلبات</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-ov" id="modal-order">
+  <div class="modal">
+    <div class="modal-title">📋 تفاصيل الطلب</div>
+    <div id="modal-order-body"></div>
+    <button class="btn btn-outline" style="margin-top:14px" onclick="closeModal('modal-order')">إغلاق</button>
+  </div>
+</div>
+<div class="modal-ov" id="modal-cust">
+  <div class="modal">
+    <div class="modal-title">👤 سجل العميل</div>
+    <div id="modal-cust-body"></div>
+    <button class="btn btn-outline" style="margin-top:14px" onclick="closeModal('modal-cust')">إغلاق</button>
+  </div>
+</div>
+
+<!-- NOTIFICATION POPUP -->
+<div class="notif-popup" id="notif-popup">
+  <button class="notif-close" onclick="closeNotif()">✕</button>
+  <h3>🔔 طلب جديد وصل!</h3>
+  <p id="np-name"></p>
+  <p id="np-items"></p>
+  <p id="np-total"></p>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+// ============================================================
+// FIREBASE
+// ============================================================
+const FB = 'https://ayman-restaurant-901a1-default-rtdb.firebaseio.com';
+
+// ============================================================
+// STATE
+// ============================================================
+let DB = {
+  restaurant: { name:'مطعم أيمن', phone:'', address:'', currency:'جنيه', hours:'متاح الآن' },
+  categories: ['كريب','سندوتشات','مشروبات','حلويات'],
+  items: [
+    {id:'i1',name:'كريب فيليه',cat:'كريب',price:35,emoji:'🥞',img:'',desc:'كريب مع فيليه مشوي'},
+    {id:'i2',name:'كريب فراخ',cat:'كريب',price:30,emoji:'🥞',img:'',desc:'كريب مع فراخ'},
+    {id:'i3',name:'كريب نوتيلا',cat:'كريب',price:25,emoji:'🥞',img:'',desc:'كريب بنوتيلا'},
+    {id:'i4',name:'بيبسي',cat:'مشروبات',price:10,emoji:'🥤',img:'',desc:''},
+    {id:'i5',name:'سندوتش فراخ',cat:'سندوتشات',price:28,emoji:'🥪',img:'',desc:''}
+  ],
+  orders: [],
+  customers: [],
+  notifications: []
+};
+let cart = [];
+let posCart = [];
+let activeCat = 'all';
+let manageCat = 'all';
+let posCat = 'all';
+let lastOrder = null;
+let isEmployee = false;
+const PASS = 'ayman2024';
+let pollTimer = null;
+let lastOrderCount = 0;
+
+// ============================================================
+// FIREBASE SYNC
+// ============================================================
+async function fbLoad() {
+  try {
+    const r = await fetch(`${FB}/data.json`, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' }
+    });
+    if (!r.ok) throw new Error('fetch failed');
+    const d = await r.json();
+    if (d) {
+      DB.categories = d.categories || DB.categories;
+      DB.items = d.items || DB.items;
+      DB.orders = d.orders || DB.orders;
+      DB.customers = d.customers || DB.customers;
+      DB.notifications = d.notifications || DB.notifications;
+      if (d.restaurant) DB.restaurant = d.restaurant;
+    }
+    setSyncStatus('متصل ✓', true);
+    saveLocal();
+    return true;
+  } catch(e) {
+    setSyncStatus('غير متصل', false);
+    loadLocal();
+    return false;
+  }
+}
+
+async function fbSave() {
+  try {
+    const r = await fetch(`${FB}/data.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(DB)
+    });
+    if (!r.ok) throw new Error('save failed');
+    saveLocal();
+    setSyncStatus('محفوظ ✓', true);
+    setTimeout(() => setSyncStatus('متصل ✓', true), 2000);
+  } catch(e) {
+    saveLocal();
+    setSyncStatus('غير متصل', false);
+  }
+}
+
+function saveLocal() { localStorage.setItem('ayman_db', JSON.stringify(DB)); }
+function loadLocal() {
+  const d = localStorage.getItem('ayman_db');
+  if (d) { try { const p = JSON.parse(d); Object.assign(DB, p); } catch(e){} }
+}
+
+function setSyncStatus(txt, ok) {
+  const el = document.getElementById('sync-status');
+  if (el) el.textContent = txt;
+  const dot = document.querySelector('.sync-dot');
+  if (dot) dot.style.background = ok ? '#0BA360' : '#E53E3E';
+}
+
+function startPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    const prevCount = DB.orders.length;
+    await fbLoad();
+    if (isEmployee) {
+      if (DB.orders.length > prevCount) {
+        const newest = DB.orders[DB.orders.length - 1];
+        showNotifPopup(newest);
+      }
+      refreshCurrentPage();
+    } else {
+      // Customer: refresh menu if items changed
+      renderMenuItems();
+      renderCustCats();
+    }
+  }, 6000);
+}
+
+// ============================================================
+// SCREENS
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+async function goCustomer() {
+  loadLocal();
+  showScreen('screen-customer');
+  renderCustomerApp();
+  await fbLoad();
+  renderCustomerApp();
+  startPolling();
+}
+
+function goLogin() { showScreen('screen-login'); }
+
+function doLogin() {
+  const pass = document.getElementById('login-pass').value;
+  if (pass === PASS) {
+    isEmployee = true;
+    showScreen('screen-employee');
+    initEmployee();
+  } else {
+    showToast('كلمة المرور غير صحيحة', 'err');
+  }
+}
+
+function doLogout() {
+  isEmployee = false;
+  if (pollTimer) clearInterval(pollTimer);
+  showScreen('screen-landing');
+}
+
+// ============================================================
+// CUSTOMER APP
+// ============================================================
+function renderCustomerApp() {
+  document.getElementById('c-rest-name').textContent = DB.restaurant.name;
+  document.getElementById('c-rest-hours').textContent = DB.restaurant.hours || 'اطلب الآن';
+  renderCustCats();
+  renderMenuItems();
+  updateCartBadge();
+}
+
+function renderCustCats() {
+  const el = document.getElementById('cust-cats');
+  const cats = ['all', ...DB.categories];
+  el.innerHTML = cats.map(c => `
+    <div class="cat-pill ${activeCat===c?'on':''}" onclick="setCat('${c}')">
+      ${c==='all'?'🍽️ الكل':c}
+    </div>`).join('');
+}
+
+function setCat(c) { activeCat = c; renderCustCats(); renderMenuItems(); }
+
+function renderMenuItems() {
+  const grid = document.getElementById('cust-menu');
+  const search = document.getElementById('menu-search').value.toLowerCase();
+  let items = DB.items;
+  if (activeCat !== 'all') items = items.filter(i => i.cat === activeCat);
+  if (search) items = items.filter(i => i.name.toLowerCase().includes(search) || (i.desc||'').toLowerCase().includes(search));
+  if (!items.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="ei">🔍</div><p>لا توجد نتائج</p></div>';
+    return;
+  }
+  grid.innerHTML = items.map(item => {
+    const inCart = cart.find(c => c.id === item.id);
+    return `<div class="menu-card">
+      <div class="mc-img">
+        ${item.img ? `<img src="${item.img}" onerror="this.style.display='none'">` : `<span style="font-size:44px">${item.emoji||'🍽️'}</span>`}
+        ${inCart ? `<div class="mc-badge">${inCart.qty} ✓</div>` : ''}
+      </div>
+      <div class="mc-body">
+        <div class="mc-name">${item.name}</div>
+        <div class="mc-desc">${item.desc||'وجبة لذيذة'}</div>
+        <div class="mc-footer">
+          <div class="mc-price">${item.price} جنيه</div>
+          <button class="add-btn" onclick="addToCart('${item.id}',event)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addToCart(id, e) {
+  if(e) e.stopPropagation();
+  const item = DB.items.find(i => i.id === id);
+  if (!item) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty++;
+  else cart.push({id, name:item.name, price:item.price, qty:1});
+  updateCartBadge();
+  renderMenuItems();
+  showToast(`✅ ${item.name}`);
+}
+
+function updateCartBadge() {
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cart-count').textContent = count;
+}
+
+function openCart() {
+  document.getElementById('cart-ov').classList.add('on');
+  document.getElementById('cart-sheet').classList.add('on');
+  renderCartSheet();
+}
+
+function closeCart() {
+  document.getElementById('cart-ov').classList.remove('on');
+  document.getElementById('cart-sheet').classList.remove('on');
+}
+
+function renderCartSheet() {
+  const el = document.getElementById('cart-items-list');
+  const form = document.getElementById('cart-form');
+  if (!cart.length) {
+    el.innerHTML = '<div class="empty-state"><div class="ei">🛒</div><p>سلتك فارغة</p></div>';
+    form.style.display = 'none';
+    return;
+  }
+  el.innerHTML = cart.map((c,i) => `
+    <div class="cart-item">
+      <div class="ci-name">${c.name}</div>
+      <div class="ci-qty">
+        <button class="qb m" onclick="changeCartQty(${i},-1)">−</button>
+        <div class="qn">${c.qty}</div>
+        <button class="qb p" onclick="changeCartQty(${i},1)">+</button>
+      </div>
+      <div class="ci-price">${c.price*c.qty} ج</div>
+    </div>`).join('');
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cart-total-val').textContent = `${total} جنيه`;
+  form.style.display = 'block';
+}
+
+function changeCartQty(i, d) {
+  cart[i].qty += d;
+  if (cart[i].qty <= 0) cart.splice(i,1);
+  updateCartBadge();
+  renderCartSheet();
+  renderMenuItems();
+}
+
+function lookupCust(phone) {
+  const hint = document.getElementById('cust-hint');
+  if (phone.length >= 11) {
+    const c = DB.customers.find(c => c.phone === phone);
+    if (c) {
+      document.getElementById('c-name').value = c.name;
+      document.getElementById('c-address').value = c.address;
+      hint.innerHTML = `<div class="cust-found">✅ مرحباً ${c.name}! تم ملء بياناتك</div>`;
+    } else hint.innerHTML = '';
+  } else hint.innerHTML = '';
+}
+
+async function placeOrder() {
+  const phone = document.getElementById('c-phone').value.trim();
+  const name = document.getElementById('c-name').value.trim();
+  const address = document.getElementById('c-address').value.trim();
+  if (!phone||!name||!address) { showToast('⚠️ يرجى ملء جميع البيانات','err'); return; }
+  if (!cart.length) { showToast('⚠️ سلتك فارغة','err'); return; }
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const oid = 'ORD-' + Date.now().toString().slice(-6);
+  const now = new Date().toISOString();
+  const order = {id:oid,customerName:name,phone,address,items:[...cart],total,status:'جديد',date:now,notes:document.getElementById('c-notes').value.trim()};
+  DB.orders.push(order);
+  saveCustomerRecord(name, phone, address, oid, now);
+  DB.notifications.unshift({id:uid(),type:'new_order',title:'طلب جديد',body:`${name} - ${cart.map(c=>c.name).join(', ')}`,order:oid,time:now,read:false});
+  await fbSave();
+  lastOrder = order;
+  closeCart();
+  document.getElementById('cust-main').style.display = 'none';
+  document.getElementById('cust-success').style.display = 'block';
+  document.getElementById('suc-order-id').textContent = '#' + oid;
+  cart = [];
+  updateCartBadge();
+}
+
+function saveCustomerRecord(name,phone,address,oid,now) {
+  let c = DB.customers.find(c=>c.phone===phone);
+  if (c) { c.orders=c.orders||[]; c.orders.push(oid); c.name=name; c.address=address; }
+  else DB.customers.push({id:uid(),name,phone,address,orders:[oid],since:now});
+}
+
+function sendWA() {
+  if (!lastOrder) return;
+  const o = lastOrder;
+  const msg = `🍽️ *تأكيد طلبي من ${DB.restaurant.name}*\n\n📦 *رقم الطلب:* #${o.id}\n👤 *الاسم:* ${o.customerName}\n📞 *التليفون:* ${o.phone}\n📍 *العنوان:* ${o.address}\n\n📋 *الطلب:*\n${o.items.map(i=>`${i.qty} × ${i.name}`).join('\n')}\n\n💰 *الإجمالي:* ${o.total} جنيه`;
+  window.open(`https://wa.me/201288737134?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+async function orderWA() {
+  const phone = document.getElementById('c-phone').value.trim();
+  const name = document.getElementById('c-name').value.trim();
+  const address = document.getElementById('c-address').value.trim();
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const msg = `🍽️ *طلب جديد من ${DB.restaurant.name}*\n\n👤 *الاسم:* ${name||'-'}\n📞 *التليفون:* ${phone||'-'}\n📍 *العنوان:* ${address||'-'}\n\n📋 *الطلب:*\n${cart.map(c=>`${c.qty} × ${c.name}`).join('\n')}\n\n💰 *الإجمالي:* ${total} جنيه`;
+  window.open(`https://wa.me/201288737134?text=${encodeURIComponent(msg)}`,'_blank');
+  if(phone&&name&&address&&cart.length) await placeOrder();
+}
+
+function resetCustomer() {
+  document.getElementById('cust-main').style.display = 'block';
+  document.getElementById('cust-success').style.display = 'none';
+  document.getElementById('c-phone').value='';
+  document.getElementById('c-name').value='';
+  document.getElementById('c-address').value='';
+  document.getElementById('c-notes').value='';
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// EMPLOYEE APP
+// ============================================================
+async function initEmployee() {
+  loadLocal();
+  await fbLoad();
+  document.getElementById('e-rest-name').textContent = DB.restaurant.name;
+  renderEmpDashboard();
+  startPolling();
+}
+
+function empPage(p) {
+  document.querySelectorAll('.emp-page').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.enb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(`ep-${p}`).classList.add('on');
+  document.querySelector(`[data-p="${p}"]`).classList.add('on');
+  if(p==='dashboard') renderEmpDashboard();
+  if(p==='new-order') renderPosMenu();
+  if(p==='orders') renderOrders(DB.orders);
+  if(p==='menu') renderMenuManage();
+  if(p==='customers') renderCustomers();
+  if(p==='analytics') renderAnalytics();
+}
+
+function refreshCurrentPage() {
+  const active = document.querySelector('.enb.on');
+  if(active) empPage(active.dataset.p);
+  if(isEmployee) {
+    document.getElementById('e-rest-name').textContent = DB.restaurant.name;
+  }
+}
+
+// DASHBOARD
+function renderEmpDashboard() {
+  const today = todayStr();
+  const todayOrds = DB.orders.filter(o=>o.date?.startsWith(today));
+  const rev = todayOrds.reduce((s,o)=>s+(o.total||0),0);
+  document.getElementById('st-orders').textContent = todayOrds.length;
+  document.getElementById('st-rev').textContent = rev+' ج';
+  document.getElementById('st-custs').textContent = DB.customers.length;
+  document.getElementById('st-pend').textContent = DB.orders.filter(o=>o.status==='قيد التحضير').length;
+  const rl = document.getElementById('dash-recent');
+  const recent = [...DB.orders].reverse().slice(0,5);
+  rl.innerHTML = recent.length ? recent.map(o=>`
+    <div class="order-row">
+      <div class="or-top"><span class="or-id">#${o.id}</span><span class="or-time">${fmtTime(o.date)}</span></div>
+      <div class="or-name">${o.customerName} <span class="or-phone">📞 ${o.phone}</span></div>
+      <div class="or-items">${o.items?.map(i=>`${i.qty}×${i.name}`).join(', ')}</div>
+      <div class="or-bottom"><span class="or-total">${o.total} جنيه</span><span class="sbadge ${sbCls(o.status)}">${o.status}</span></div>
+    </div>`).join('')
+    : '<div class="empty-state"><div class="ei">📦</div><p>لا توجد طلبات بعد</p></div>';
+  drawChart('dash-chart');
+}
+
+// POS
+function renderPosMenu() {
+  const cats = ['all',...DB.categories];
+  document.getElementById('pos-cats').innerHTML = cats.map(c=>`
+    <div class="cat-pill ${posCat===c?'on':''}" onclick="setPosCat('${c}')">${c==='all'?'🍽️ الكل':c}</div>`).join('');
+  const items = posCat==='all' ? DB.items : DB.items.filter(i=>i.cat===posCat);
+  document.getElementById('pos-menu').innerHTML = items.map(item=>`
+    <div class="pos-item" onclick="addToPosCart('${item.id}')">
+      <div class="pi-img">${item.img?`<img src="${item.img}" onerror="this.style.display='none'">`:`<span>${item.emoji||'🍽️'}</span>`}</div>
+      <div class="pi-body"><div class="pi-name">${item.name}</div><div class="pi-price">${item.price} ج</div></div>
+    </div>`).join('')||'<div class="empty-state" style="grid-column:1/-1;padding:12px"><p>لا توجد أصناف</p></div>';
+}
+
+function setPosCat(c) { posCat=c; renderPosMenu(); }
+
+function addToPosCart(id) {
+  const item = DB.items.find(i=>i.id===id);
+  if(!item) return;
+  const ex = posCart.find(c=>c.id===id);
+  if(ex) ex.qty++;
+  else posCart.push({id,name:item.name,price:item.price,qty:1});
+  renderPosCart();
+  showToast(`✅ ${item.name}`,'ok');
+}
+
+function renderPosCart() {
+  const el = document.getElementById('pos-cart-items');
+  const sum = document.getElementById('pos-cart-summary');
+  if(!posCart.length){
+    el.innerHTML='<div class="empty-state" style="padding:16px"><div class="ei" style="font-size:32px">🛒</div><p>لم تختر أي أصناف</p></div>';
+    sum.style.display='none'; return;
+  }
+  el.innerHTML = posCart.map((c,i)=>`
+    <div class="cart-item">
+      <div class="ci-name">${c.name}</div>
+      <div class="ci-qty">
+        <button class="qb m" onclick="changePosQty(${i},-1)">−</button>
+        <div class="qn">${c.qty}</div>
+        <button class="qb p" onclick="changePosQty(${i},1)">+</button>
+      </div>
+      <div class="ci-price">${c.price*c.qty} ج</div>
+    </div>`).join('');
+  const total = posCart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('pos-total').textContent = `${total} جنيه`;
+  sum.style.display='block';
+}
+
+function changePosQty(i,d){posCart[i].qty+=d;if(posCart[i].qty<=0)posCart.splice(i,1);renderPosCart();}
+function clearPosCart(){posCart=[];renderPosCart();}
+
+function lookupPosCustomer(phone) {
+  const hint = document.getElementById('pos-cust-hint');
+  if(phone.length>=11){
+    const c=DB.customers.find(c=>c.phone===phone);
+    if(c){
+      document.getElementById('pos-name').value=c.name;
+      document.getElementById('pos-address').value=c.address;
+      hint.innerHTML=`<div class="cust-found">✅ عميل موجود: ${c.name} - ${c.orders?.length||0} طلبات سابقة</div>`;
+    } else hint.innerHTML='';
+  } else hint.innerHTML='';
+}
+
+async function submitPosOrder() {
+  const phone=document.getElementById('pos-phone').value.trim();
+  const name=document.getElementById('pos-name').value.trim();
+  const address=document.getElementById('pos-address').value.trim();
+  if(!phone||!name||!address){showToast('يرجى إدخال بيانات العميل','err');return;}
+  if(!posCart.length){showToast('يرجى اختيار أصناف أولاً','err');return;}
+  const total=posCart.reduce((s,c)=>s+c.price*c.qty,0);
+  const oid='ORD-'+Date.now().toString().slice(-6);
+  const now=new Date().toISOString();
+  const order={id:oid,customerName:name,phone,address,items:[...posCart],total,status:'جديد',date:now,notes:document.getElementById('pos-notes').value.trim()};
+  DB.orders.push(order);
+  saveCustomerRecord(name,phone,address,oid,now);
+  DB.notifications.unshift({id:uid(),type:'new_order',title:'طلب جديد',body:`${name}`,order:oid,time:now,read:false});
+  await fbSave();
+  showNotifPopup(order);
+  showToast(`✅ تم حفظ الطلب #${oid}`,'ok');
+  clearPosCart();
+  document.getElementById('pos-phone').value='';
+  document.getElementById('pos-name').value='';
+  document.getElementById('pos-address').value='';
+  document.getElementById('pos-notes').value='';
+  document.getElementById('pos-cust-hint').innerHTML='';
+  renderEmpDashboard();
+}
+
+function posOrderWA(){
+  const phone=document.getElementById('pos-phone').value.trim();
+  const name=document.getElementById('pos-name').value.trim();
+  const address=document.getElementById('pos-address').value.trim();
+  const total=posCart.reduce((s,c)=>s+c.price*c.qty,0);
+  const msg=`🍽️ *طلب جديد - ${DB.restaurant.name}*\n\n👤 *الاسم:* ${name}\n📞 *التليفون:* ${phone}\n📍 *العنوان:* ${address}\n\n📋 *الطلب:*\n${posCart.map(c=>`${c.qty} × ${c.name} (${c.price*c.qty} جنيه)`).join('\n')}\n\n💰 *الإجمالي:* ${total} جنيه\n⏰ ${new Date().toLocaleString('ar-EG')}`;
+  window.open(`https://wa.me/201288737134?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// ORDERS
+function renderOrders(orders) {
+  const el=document.getElementById('orders-list');
+  document.getElementById('ord-count-lbl').textContent=`${orders.length} طلب`;
+  const sorted=[...orders].reverse();
+  el.innerHTML=sorted.length?sorted.map(o=>`
+    <div class="order-row">
+      <div class="or-top"><span class="or-id">#${o.id}</span><span class="or-time">${fmtTime(o.date)}</span></div>
+      <div class="or-name">${o.customerName} <span class="or-phone">📞 ${o.phone}</span></div>
+      <div style="font-size:12px;color:var(--text2)">📍 ${o.address}</div>
+      <div class="or-items">${o.items?.map(i=>`${i.qty}×${i.name}`).join(', ')}</div>
+      <div class="or-bottom">
+        <span class="or-total">${o.total} جنيه</span>
+        <select class="status-sel" onchange="updateStatus('${o.id}',this.value)">
+          <option ${o.status==='جديد'?'selected':''}>جديد</option>
+          <option ${o.status==='قيد التحضير'?'selected':''}>قيد التحضير</option>
+          <option ${o.status==='جاهز'?'selected':''}>جاهز</option>
+          <option ${o.status==='تم التوصيل'?'selected':''}>تم التوصيل</option>
+        </select>
+      </div>
+      <button class="sbtn sbtn-edit" onclick="viewOrder('${o.id}')" style="margin-top:6px;width:100%;justify-content:center">👁️ عرض التفاصيل</button>
+    </div>`).join('')
+    :'<div class="empty-state"><div class="ei">📦</div><p>لا توجد طلبات</p></div>';
+}
+
+function filterOrders(){
+  const s=document.getElementById('ord-search').value.toLowerCase();
+  const f=document.getElementById('ord-filter').value;
+  let orders=DB.orders;
+  if(f) orders=orders.filter(o=>o.status===f);
+  if(s) orders=orders.filter(o=>o.id?.toLowerCase().includes(s)||o.customerName?.toLowerCase().includes(s)||o.phone?.includes(s));
+  renderOrders(orders);
+}
+
+async function updateStatus(id,status){
+  const o=DB.orders.find(o=>o.id===id);
+  if(o){o.status=status;await fbSave();showToast('تم تحديث الحالة','ok');}
+}
+
+function viewOrder(id){
+  const o=DB.orders.find(o=>o.id===id);
+  if(!o) return;
+  document.getElementById('modal-order-body').innerHTML=`
+    <div style="font-size:14px;line-height:2.2">
+      <p>📦 <strong>رقم الطلب:</strong> #${o.id}</p>
+      <p>👤 <strong>العميل:</strong> ${o.customerName}</p>
+      <p>📞 <strong>التليفون:</strong> ${o.phone}</p>
+      <p>📍 <strong>العنوان:</strong> ${o.address}</p>
+      <hr style="border-color:var(--border);margin:8px 0">
+      ${o.items?.map(i=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)"><span>${i.qty} × ${i.name}</span><span style="color:var(--primary);font-weight:700">${i.price*i.qty} ج</span></div>`).join('')}
+      <hr style="border-color:var(--border);margin:8px 0">
+      <p>💰 <strong>الإجمالي:</strong> <span style="color:var(--primary);font-size:18px;font-weight:900">${o.total} جنيه</span></p>
+      <p>📅 <strong>الوقت:</strong> ${fmtTime(o.date)}</p>
+      ${o.notes?`<p>📝 <strong>ملاحظات:</strong> ${o.notes}</p>`:''}
+      <p>🔖 <strong>الحالة:</strong> <span class="sbadge ${sbCls(o.status)}">${o.status}</span></p>
+    </div>`;
+  openModal('modal-order');
+}
+
+// MENU MANAGE
+function renderMenuManage(){
+  renderCatsManage();
+  fillCatSelect();
+  renderManageFilter();
+  renderManageItems();
+}
+
+function renderCatsManage(){
+  const el=document.getElementById('cats-manage-list');
+  el.innerHTML=DB.categories.map((c,i)=>`
+    <div class="cat-row">
+      <span class="cat-row-name">${c}</span>
+      <button class="sbtn sbtn-del" onclick="deleteCat(${i})">🗑️ حذف</button>
+    </div>`).join('')||'<div style="color:var(--text2);font-size:13px;padding:8px">لا توجد فئات</div>';
+}
+
+function fillCatSelect(){
+  const s=document.getElementById('i-cat');
+  s.innerHTML=DB.categories.map(c=>`<option>${c}</option>`).join('');
+}
+
+function renderManageFilter(){
+  const el=document.getElementById('manage-cats-filter');
+  el.innerHTML=['all',...DB.categories].map(c=>`
+    <div class="cat-pill ${manageCat===c?'on':''}" onclick="setManageCat('${c}')">${c==='all'?'🍽️ الكل':c}</div>`).join('');
+}
+
+function setManageCat(c){manageCat=c;renderManageFilter();renderManageItems();}
+
+function renderManageItems(){
+  const grid=document.getElementById('items-manage-grid');
+  const items=manageCat==='all'?DB.items:DB.items.filter(i=>i.cat===manageCat);
+  grid.innerHTML=items.map(item=>`
+    <div class="im-card">
+      <div class="im-img">${item.img?`<img src="${item.img}" onerror="this.style.display='none'">`:`<span>${item.emoji||'🍽️'}</span>`}</div>
+      <div class="im-body">
+        <div class="im-name">${item.name}</div>
+        <div class="im-cat">📂 ${item.cat}</div>
+        <div class="im-price">${item.price} جنيه</div>
+        <div class="im-actions">
+          <button class="sbtn sbtn-edit" onclick="editItem('${item.id}')">✏️</button>
+          <button class="sbtn sbtn-del" onclick="deleteItem('${item.id}')">🗑️</button>
+        </div>
+      </div>
+    </div>`).join('')||'<div class="empty-state" style="grid-column:1/-1"><div class="ei">🍽️</div><p>لا توجد أصناف</p></div>';
+}
+
+async function addCat(){
+  const n=document.getElementById('new-cat').value.trim();
+  if(!n){showToast('أدخل اسم الفئة','err');return;}
+  if(DB.categories.includes(n)){showToast('الفئة موجودة','err');return;}
+  DB.categories.push(n);
+  document.getElementById('new-cat').value='';
+  await fbSave();
+  renderMenuManage();
+  showToast('✅ تم إضافة الفئة','ok');
+}
+
+async function deleteCat(i){
+  if(!confirm('هل تريد حذف هذه الفئة؟')) return;
+  DB.categories.splice(i,1);
+  await fbSave();
+  renderMenuManage();
+  showToast('تم حذف الفئة','ok');
+}
+
+function handleImg(input){
+  const file=input.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('i-img').value=e.target.result;
+    document.getElementById('img-preview-wrap').innerHTML=`<img src="${e.target.result}" class="img-preview">`;
+    document.getElementById('img-upload-txt').textContent='✅ تم اختيار الصورة';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function saveItem(){
+  const name=document.getElementById('i-name').value.trim();
+  const cat=document.getElementById('i-cat').value;
+  const price=parseFloat(document.getElementById('i-price').value);
+  const desc=document.getElementById('i-desc').value.trim();
+  const img=document.getElementById('i-img').value.trim();
+  const emoji=document.getElementById('i-emoji').value.trim();
+  const editId=document.getElementById('edit-id').value;
+  if(!name||!cat||!price){showToast('يرجى ملء الحقول المطلوبة','err');return;}
+  if(editId){
+    const item=DB.items.find(i=>i.id===editId);
+    if(item) Object.assign(item,{name,cat,price,desc,img,emoji});
+  } else {
+    DB.items.push({id:uid(),name,cat,price,desc,img,emoji});
+  }
+  await fbSave();
+  clearItemForm();
+  renderMenuManage();
+  showToast('✅ تم حفظ الصنف','ok');
+}
+
+function editItem(id){
+  const item=DB.items.find(i=>i.id===id);
+  if(!item) return;
+  document.getElementById('edit-id').value=id;
+  document.getElementById('i-name').value=item.name;
+  fillCatSelect();
+  document.getElementById('i-cat').value=item.cat;
+  document.getElementById('i-price').value=item.price;
+  document.getElementById('i-desc').value=item.desc||'';
+  document.getElementById('i-img').value=item.img||'';
+  document.getElementById('i-emoji').value=item.emoji||'';
+  document.getElementById('item-form-title').textContent='تعديل الصنف';
+  if(item.img) document.getElementById('img-preview-wrap').innerHTML=`<img src="${item.img}" class="img-preview">`;
+  document.getElementById('i-name').scrollIntoView({behavior:'smooth'});
+}
+
+async function deleteItem(id){
+  if(!confirm('هل تريد حذف هذا الصنف؟')) return;
+  DB.items=DB.items.filter(i=>i.id!==id);
+  await fbSave();
+  renderManageItems();
+  showToast('تم حذف الصنف','ok');
+}
+
+function clearItemForm(){
+  ['edit-id','i-name','i-price','i-desc','i-img','i-emoji'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('img-preview-wrap').innerHTML='';
+  document.getElementById('img-upload-txt').textContent='📷 اضغط لاختيار صورة';
+  document.getElementById('item-form-title').textContent='إضافة صنف جديد';
+}
+
+// CUSTOMERS
+function renderCustomers(){
+  const el=document.getElementById('customers-list-emp');
+  const s=(document.getElementById('cust-search-emp')?.value||'').toLowerCase();
+  let custs=DB.customers;
+  if(s) custs=custs.filter(c=>c.name?.toLowerCase().includes(s)||c.phone?.includes(s));
+  el.innerHTML=custs.length?custs.map(c=>`
+    <div class="cust-card">
+      <div class="cc-info">
+        <h4>${c.name}</h4>
+        <p>📞 ${c.phone}</p>
+        <p>📍 ${c.address}</p>
+        <p class="cc-orders">📦 ${c.orders?.length||0} طلبات</p>
+      </div>
+      <button class="sbtn sbtn-edit" onclick="viewCustHistory('${c.id}')">📋 السجل</button>
+    </div>`).join('')
+    :'<div class="empty-state"><div class="ei">👥</div><p>لا يوجد عملاء</p></div>';
+}
+
+function viewCustHistory(id){
+  const c=DB.customers.find(c=>c.id===id);
+  if(!c) return;
+  const orders=DB.orders.filter(o=>c.orders?.includes(o.id));
+  document.getElementById('modal-cust-body').innerHTML=`
+    <div style="margin-bottom:12px">
+      <p style="font-size:15px;font-weight:700">${c.name}</p>
+      <p style="font-size:13px;color:var(--text2)">📞 ${c.phone} | 📍 ${c.address}</p>
+    </div>
+    ${orders.reverse().map(o=>`
+      <div style="background:var(--bg2);border-radius:12px;padding:12px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="color:var(--primary);font-weight:700">#${o.id}</span>
+          <span style="font-size:11px;color:var(--text2)">${fmtTime(o.date)}</span>
+        </div>
+        <div style="font-size:12px;color:var(--text2)">${o.items?.map(i=>`${i.qty}×${i.name}`).join(', ')}</div>
+        <div style="font-size:14px;font-weight:700;color:var(--primary);margin-top:4px">${o.total} جنيه</div>
+      </div>`).join('')||'<div style="color:var(--text2);text-align:center;padding:16px">لا توجد طلبات سابقة</div>'}`;
+  openModal('modal-cust');
+}
+
+// ANALYTICS
+function renderAnalytics(){
+  const today=todayStr();
+  const todayOrds=DB.orders.filter(o=>o.date?.startsWith(today));
+  const rev=todayOrds.reduce((s,o)=>s+(o.total||0),0);
+  document.getElementById('an-today').textContent=todayOrds.length;
+  document.getElementById('an-rev').textContent=rev+' ج';
+  document.getElementById('an-total').textContent=DB.orders.length;
+  const top=getTopItems(1);
+  document.getElementById('an-top').textContent=top[0]?.[0]||'-';
+  drawChart('an-chart');
+  const top5=getTopItems(5);
+  document.getElementById('top5').innerHTML=top5.map(([name,count],i)=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg2);border-radius:10px;margin-bottom:8px">
+      <span style="font-size:16px;font-weight:900;color:var(--primary);min-width:20px">${i+1}</span>
+      <span style="font-size:20px">${getEmoji(name)}</span>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700">${name}</div><div style="font-size:11px;color:var(--text2)">${count} طلب</div></div>
+    </div>`).join('')||'<div class="empty-state"><p>لا بيانات</p></div>';
+}
+
+function getTopItems(n){
+  const counts={};
+  DB.orders.forEach(o=>o.items?.forEach(i=>{counts[i.name]=(counts[i.name]||0)+(i.qty||1);}));
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,n);
+}
+
+function getEmoji(name){
+  const item=DB.items.find(i=>i.name===name);
+  return item?.emoji||'🍽️';
+}
+
+function drawChart(elId){
+  const el=document.getElementById(elId);
+  if(!el) return;
+  const days=['ح','ن','ث','ر','خ','ج','س'];
+  const today=new Date();
+  const data=[];
+  let maxV=0;
+  for(let i=6;i>=0;i--){
+    const d=new Date(today);d.setDate(d.getDate()-i);
+    const ds=d.toISOString().split('T')[0];
+    const rev=DB.orders.filter(o=>o.date?.startsWith(ds)).reduce((s,o)=>s+(o.total||0),0);
+    if(rev>maxV) maxV=rev;
+    data.push({day:days[d.getDay()],val:rev});
+  }
+  el.innerHTML=data.map(d=>`
+    <div class="bc-bar-wrap">
+      <div class="bc-val">${d.val>0?d.val:''}</div>
+      <div class="bc-bar" style="height:${maxV>0?Math.max(6,(d.val/maxV)*110):6}px"></div>
+      <div class="bc-lbl">${d.day}</div>
+    </div>`).join('');
+}
+
+function exportToday(){
+  const today=todayStr();
+  const orders=DB.orders.filter(o=>o.date?.startsWith(today));
+  const total=orders.reduce((s,o)=>s+(o.total||0),0);
+  let csv='\ufeffرقم الطلب,العميل,التليفون,الأصناف,الإجمالي,الحالة,الوقت\n';
+  orders.forEach(o=>{csv+=`#${o.id},${o.customerName},${o.phone},"${o.items?.map(i=>i.qty+'×'+i.name).join(' | ')}",${o.total},${o.status},${fmtTime(o.date)}\n`;});
+  csv+=`\nإجمالي اليوم:,,,,${total} جنيه,,`;
+  dlCSV(csv,`تقرير_${today}.csv`);
+}
+
+function exportAll(){
+  let csv='\ufeffرقم الطلب,العميل,التليفون,الأصناف,الإجمالي,الحالة,الوقت\n';
+  DB.orders.forEach(o=>{csv+=`#${o.id},${o.customerName},${o.phone},"${o.items?.map(i=>i.qty+'×'+i.name).join(' | ')}",${o.total},${o.status},${fmtTime(o.date)}\n`;});
+  dlCSV(csv,'كل_الطلبات.csv');
+}
+
+function dlCSV(content,filename){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8;'}));
+  a.download=filename;a.click();
+}
+
+// NOTIFICATION POPUP
+function showNotifPopup(order){
+  const p=document.getElementById('notif-popup');
+  document.getElementById('np-name').textContent=`👤 ${order.customerName} | 📞 ${order.phone}`;
+  document.getElementById('np-items').textContent=`📋 ${order.items?.map(i=>i.qty+'×'+i.name).join(', ')}`;
+  document.getElementById('np-total').textContent=`💰 ${order.total} جنيه`;
+  p.classList.add('on');
+  setTimeout(()=>p.classList.remove('on'),8000);
+}
+function closeNotif(){document.getElementById('notif-popup').classList.remove('on');}
+
+// MODALS
+function openModal(id){document.getElementById(id).classList.add('on');}
+function closeModal(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.modal-ov').forEach(el=>{el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('on');});});
+
+// TOAST
+function showToast(msg,type=''){
+  const w=document.getElementById('toast-wrap');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  t.textContent=msg;
+  w.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+
+// DARK MODE
+function toggleDark(){document.body.classList.toggle('dark');}
+
+// UTILS
+function uid(){return Math.random().toString(36).substr(2,9);}
+function todayStr(){return new Date().toISOString().split('T')[0];}
+function fmtTime(iso){
+  if(!iso) return '';
+  return new Date(iso).toLocaleString('ar-EG',{hour12:true,month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function sbCls(s){
+  if(s==='جديد') return 'sn';
+  if(s==='قيد التحضير') return 'sp';
+  if(s==='جاهز') return 'sr';
+  return 'sd';
+}
+
+// INIT
+window.onload = () => { loadLocal(); };
+</script>
+</body>
+</html>
